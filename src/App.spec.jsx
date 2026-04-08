@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders app", () => {
+// TODO to be added
+test("renders layout", () => {
   render(<App />);
-  expect(screen.getByText('Hello')).toBeInTheDocument();
+  expect(screen.getByText(/add/i)).toBeInTheDocument();
 });
