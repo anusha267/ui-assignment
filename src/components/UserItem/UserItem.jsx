@@ -39,9 +39,11 @@ function UserItem({ user, onEdit, onDelete }) {
           Created: {new Date(user.created).toLocaleDateString()}
         </span>
 
-        <span className="user-item__updated">
-          Updated: {new Date(user.updated).toLocaleDateString()}
-        </span>
+        {user.updated && (
+          <span className="user-item__updated">
+            Updated: {new Date(user.updated).toLocaleDateString()}
+          </span>
+        )}
       </div>
 
       <div className="user-item__actions">

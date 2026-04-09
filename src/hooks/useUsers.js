@@ -12,7 +12,6 @@ export function useUsers() {
       created: new Date(),
       updated: undefined,
     };
-
     setUsers((prev) => [...prev, newUser]);
   };
 
