@@ -1,51 +1,70 @@
-function UserItem({ user, onEdit, onDelete }) {
-  const { id, firstName, lastName, email, status } = user;
+import "./UserItem.css";
+import { toTitleCase } from '../../utils/stringUtils';
 
-  const isDisabled = status === "disabled";
+function UserItem({ user, onEdit, onDelete }) {
+  const { id, firstName, lastName, email, status, created, updated } = user;
 
   const getStatusIcon = () => {
     switch (status) {
       case "active":
-        return "🟢";
+        return "✅";
       case "inactive":
-        return "🟡";
-      case "disabled":
         return "🔴";
+      case "disabled":
+        return "❌";
       default:
         return "";
     }
   };
 
   return (
-    <div style={{ border: "1px solid #ccc", padding: "10px", marginBottom: "10px" }}>
-      <div>
-        <strong>
+    <li className="user-item">
+      <div className="user-item__info">
+        <span className="user-item__name" id={`user-${id}`}>
           {firstName} {lastName}
-        </strong>
-      </div>
+        </span>
 
-      <div>{email}</div>
+        <span className="user-item__email">&lt;<a href={`mailto:${email}`}>{email}</a>&gt;</span>
 
-      <div>
-        {getStatusIcon()} {status}
-      </div>
-
-      <div style={{ marginTop: "8px" }}>
-        <button
-          onClick={() => onEdit(user)}
-          disabled={isDisabled}
+        <span
+          className="user-item__status"
+          aria-label={`User status: ${status}`}
         >
-          Edit
-        </button>
+          {getStatusIcon()} {toTitleCase(status)}
+        </span>
 
+        <span
+          className="user-item__created"
+        >
+          Created: {new Date(user.created).toLocaleDateString()}
+        </span>
+
+        <span
+          className="user-item__updated"
+        >
+          Updated: {new Date(user.updated).toLocaleDateString()}
+        </span>
+      </div>
+
+      <div className="user-item__actions">
+      
         <button
+          className="user-item__button"
           onClick={() => onDelete(id)}
-          style={{ marginLeft: "8px" }}
+          aria-label={`Delete ${firstName} ${lastName}`}
         >
-          Delete
+          🗑
+        </button>
+
+        <button
+          className="user-item__button"
+          onClick={() => onEdit(user)}
+          aria-label={`Edit ${firstName} ${lastName}`}
+        >
+          ✏️
         </button>
       </div>
-    </div>
+    </li>
   );
 }
 

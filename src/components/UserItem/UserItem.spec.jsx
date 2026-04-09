@@ -1,53 +1,58 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import UserItem from "./UserItem";
 
-const mockUser = {
-  id: 1,
-  firstName: "John",
-  lastName: "Doe",
-  email: "john@test.com",
-  status: "active",
-};
+describe("UserItem", () => {
+  const mockUser = {
+    id: 1,
+    firstName: "John",
+    lastName: "Doe",
+    email: "john@example.com",
+    status: "disabled",
+    created: new Date("2024-01-01"),
+    updated: new Date("2024-01-02"),
+  };
 
-test("renders user info", () => {
-  render(
-    <UserItem user={mockUser} onEdit={jest.fn()} onDelete={jest.fn()} />
-  );
+  test("renders user details", () => {
+    render(
+      <UserItem user={mockUser} onEdit={jest.fn()} onDelete={jest.fn()} />
+    );
 
-  expect(screen.getByText(/john doe/i)).toBeInTheDocument();
-  expect(screen.getByText(/john@test.com/i)).toBeInTheDocument();
-});
+    expect(screen.getByText(/john doe/i)).toBeInTheDocument();
 
-test("calls onEdit when edit button clicked", () => {
-  const mockEdit = jest.fn();
+    expect(
+      screen.getByRole("link", { name: "john@example.com" })
+    ).toBeInTheDocument();
 
-  render(
-    <UserItem user={mockUser} onEdit={mockEdit} onDelete={jest.fn()} />
-  );
+    expect(
+      screen.getByLabelText(/user status: disabled/i)
+    ).toBeInTheDocument();
+  });
 
-  fireEvent.click(screen.getByText(/edit/i));
+  test("calls onDelete when delete button is clicked", () => {
+    const handleDelete = jest.fn();
 
-  expect(mockEdit).toHaveBeenCalledWith(mockUser);
-});
+    render(
+      <UserItem user={mockUser} onEdit={jest.fn()} onDelete={handleDelete} />
+    );
 
-test("calls onDelete when delete button clicked", () => {
-  const mockDelete = jest.fn();
+    fireEvent.click(
+      screen.getByRole("button", { name: /delete john doe/i })
+    );
 
-  render(
-    <UserItem user={mockUser} onEdit={jest.fn()} onDelete={mockDelete} />
-  );
+    expect(handleDelete).toHaveBeenCalledWith(1);
+  });
 
-  fireEvent.click(screen.getByText(/delete/i));
+  test("calls onEdit when edit button is clicked", () => {
+    const handleEdit = jest.fn();
 
-  expect(mockDelete).toHaveBeenCalledWith(1);
-});
+    render(
+      <UserItem user={mockUser} onEdit={handleEdit} onDelete={jest.fn()} />
+    );
 
-test("disables edit button for disabled user", () => {
-  const disabledUser = { ...mockUser, status: "disabled" };
+    fireEvent.click(
+      screen.getByRole("button", { name: /edit john doe/i })
+    );
 
-  render(
-    <UserItem user={disabledUser} onEdit={jest.fn()} onDelete={jest.fn()} />
-  );
-
-  expect(screen.getByText(/edit/i)).toBeDisabled();
+    expect(handleEdit).toHaveBeenCalledWith(mockUser);
+  });
 });

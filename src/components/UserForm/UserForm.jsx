@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { validateUser } from "../../utils/validation";
+import { sanitizeInput } from "../../utils/sanitize";
+import "./UserForm.css";
 
 function UserForm({ onSubmit, editingUser }) {
   const [form, setForm] = useState({
@@ -17,6 +19,9 @@ function UserForm({ onSubmit, editingUser }) {
   useEffect(() => {
     if (editingUser) {
       setForm(editingUser);
+      setTimeout(() => {
+        document.getElementById("firstName")?.focus();
+      }, 0);
     } else {
       setForm({
         firstName: "",
@@ -46,7 +51,14 @@ function UserForm({ onSubmit, editingUser }) {
       return;
     }
 
-    onSubmit(form);
+    const sanitizedForm = Object.fromEntries(
+      Object.entries(form).map(([key, value]) => [
+        key,
+        sanitizeInput(value),
+      ])
+    );
+
+    onSubmit(sanitizedForm);
 
     if (!isEditMode) {
       setForm({
@@ -61,50 +73,83 @@ function UserForm({ onSubmit, editingUser }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{isEditMode ? "Edit User" : "Add User"}</h2>
+    <form className="user-form" onSubmit={handleSubmit}>
+        <h2>{isEditMode ? "Edit User" : "Add User"}</h2>
 
-      <input
-        name="firstName"
-        placeholder="First Name"
-        value={form.firstName}
-        onChange={handleChange}
-        disabled={isDisabledUser}
-      />
-      {errors.firstName && <p>{errors.firstName}</p>}
+        <hr />
+        <div className="user-form__field">
+          <label htmlFor="firstName">First Name</label>
+          <input
+            id="firstName"
+            name="firstName"
+            value={form.firstName}
+            onChange={handleChange}
+            aria-invalid={!!errors.firstName}
+            aria-describedby={
+              errors.firstName ? "firstName-error" : undefined
+            }
+          />
+          {errors.firstName && (
+            <p id="firstName-error" role="alert" className="user-form__error">
+              {errors.firstName}
+            </p>
+          )}
+        </div>
 
-      <input
-        name="lastName"
-        placeholder="Last Name"
-        value={form.lastName}
-        onChange={handleChange}
-        disabled={isDisabledUser}
-      />
-      {errors.lastName && <p>{errors.lastName}</p>}
+        <div className="user-form__field">
+          <label htmlFor="lastName">Last Name</label>
+          <input
+            id="lastName"
+            name="lastName"
+            value={form.lastName}
+            onChange={handleChange}
+            aria-invalid={!!errors.lastName}
+            aria-describedby={errors.lastName ? "lastName-error" : undefined}
+          />
+          {errors.lastName && (
+            <p id="lastName-error" role="alert" className="user-form__error">
+              {errors.lastName}
+            </p>
+          )}
+        </div>
 
-      <input
-        name="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-        disabled={isDisabledUser}
-      />
-      {errors.email && <p>{errors.email}</p>}
+        <div className="user-form__field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+          />
+          {errors.email && (
+            <p id="email-error" role="alert" className="user-form__error">
+              {errors.email}
+            </p>
+          )}
+        </div>
 
-      <select
-        name="status"
-        value={form.status}
-        onChange={handleChange}
-        disabled={isDisabledUser}
-      >
-        <option value="active">Active</option>
-        <option value="inactive">Inactive</option>
-        <option value="disabled">Disabled</option>
-      </select>
+        <div className="user-form__field">
+          <label htmlFor="status">Status</label>
+          <select
+            id="status"
+            name="status"
+            value={form.status}
+            onChange={handleChange}
+          >
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
 
-      <button type="submit" disabled={isDisabledUser}>
-        {isEditMode ? "Edit" : "Add"}
-      </button>
+        <button
+          type="submit"
+          aria-label={isEditMode ? "Edit user" : "Add user"}
+        >
+          {isEditMode ? "Edit" : "Add"}
+        </button>
     </form>
   );
 }

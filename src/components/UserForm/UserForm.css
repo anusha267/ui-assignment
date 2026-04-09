@@ -1,0 +1,36 @@
+.user-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.user-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.user-form label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.user-form input,
+.user-form select {
+    width: 100%;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-form input[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.user-form__error {
+    color: #dc2626;
+    font-size: 0.8rem;
+}
+
+.user-form button {
+    margin-top: 8px;
+}

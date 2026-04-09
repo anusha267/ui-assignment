@@ -1,0 +1,27 @@
+.app-container {
+    display: flex;
+    width: auto;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+}
+
+.panel {
+    flex: 1;
+    padding: 30px 50px;
+}
+
+.panel:first-child {
+    flex: 0.5;
+    background-color: lightgrey;
+    border-right: 1px solid #000000;
+}
+
+.panel {
+    border: none;
+}
+
+@media (max-width: 900px) {
+    .app-container {
+        flex-direction: column;
+    }
+}

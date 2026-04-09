@@ -1,23 +1,28 @@
 import UserItem from "../UserItem/UserItem";
+import "./UserList.css";
 
 function UserList({ users, onEdit, onDelete }) {
   if (!users || users.length === 0) {
-    return <p>No users found</p>;
+    return <p className="user-list__empty" role="status">No users found</p>;
   }
 
   return (
-    <div>
-      <h2>User List</h2>
+    <section className="user-list" aria-labelledby="user-list-heading">
+      <h2 id="user-list-heading">
+        User List
+      </h2>
 
-      {users.map((user) => (
-        <UserItem
-          key={user.id}
-          user={user}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
-      ))}
-    </div>
+      <ul className="user-list__items">
+        {users.map((user) => (
+          <UserItem
+            key={user.id}
+            user={user}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        ))}
+      </ul>
+    </section>
   );
 }
 
