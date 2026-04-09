@@ -5,12 +5,7 @@ module.exports = {
     '\\.(css|less|scss)$': 'identity-obj-proxy',
   },
 
-  testMatch: [
-    "**/*.test.js",
-    "**/*.test.jsx",
-    "**/*.spec.js",
-    "**/*.spec.jsx",
-  ],
+  testMatch: ['**/*.test.js', '**/*.test.jsx', '**/*.spec.js', '**/*.spec.jsx'],
 
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.js'],
 };

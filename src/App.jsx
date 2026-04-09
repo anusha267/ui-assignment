@@ -1,7 +1,7 @@
-import UserForm from "./components/UserForm/UserForm";
-import UserList from "./components/UserList/UserList";
-import "./App.css";
-import { useUsers } from "./hooks/useUsers";
+import UserForm from './components/UserForm/UserForm';
+import UserList from './components/UserList/UserList';
+import './App.css';
+import { useUsers } from './hooks/useUsers';
 
 function App() {
   const {
@@ -23,11 +23,7 @@ function App() {
       </section>
 
       <section className="panel" aria-labelledby="user-list-heading">
-        <UserList
-          users={users}
-          onEdit={setEditingUser}
-          onDelete={deleteUser}
-        />
+        <UserList users={users} onEdit={setEditingUser} onDelete={deleteUser} />
       </section>
     </main>
   );

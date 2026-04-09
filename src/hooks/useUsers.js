@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { initialUsers } from "../constants/users";
+import { useState } from 'react';
+import { initialUsers } from '../constants/users';
 
 export function useUsers() {
   const [users, setUsers] = useState(initialUsers);
@@ -19,9 +19,7 @@ export function useUsers() {
   const updateUser = (updatedUser) => {
     setUsers((prev) =>
       prev.map((u) =>
-        u.id === updatedUser.id
-          ? { ...updatedUser, updated: new Date() }
-          : u
+        u.id === updatedUser.id ? { ...updatedUser, updated: new Date() } : u
       )
     );
     setEditingUser(null);

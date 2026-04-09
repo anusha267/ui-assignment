@@ -7,9 +7,9 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig([
   globalIgnores(['node_modules', 'dist', 'coverage']),
   {
-    files: ["*.config.js", "*.config.cjs", ".eslintrc.cjs"],
+    files: ['*.config.js', '*.config.cjs', '.eslintrc.cjs'],
     languageOptions: {
-      sourceType: "commonjs",
+      sourceType: 'commonjs',
     },
   },
   {
@@ -31,6 +31,5 @@ export default defineConfig([
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
-    
   },
 ]);

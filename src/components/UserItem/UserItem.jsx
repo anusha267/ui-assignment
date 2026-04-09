@@ -1,4 +1,4 @@
-import "./UserItem.css";
+import './UserItem.css';
 import { toTitleCase } from '../../utils/stringUtils';
 
 function UserItem({ user, onEdit, onDelete }) {
@@ -6,14 +6,14 @@ function UserItem({ user, onEdit, onDelete }) {
 
   const getStatusIcon = () => {
     switch (status) {
-      case "active":
-        return "✅";
-      case "inactive":
-        return "🔴";
-      case "disabled":
-        return "❌";
+      case 'active':
+        return '✅';
+      case 'inactive':
+        return '🔴';
+      case 'disabled':
+        return '❌';
       default:
-        return "";
+        return '';
     }
   };
 
@@ -24,7 +24,9 @@ function UserItem({ user, onEdit, onDelete }) {
           {firstName} {lastName}
         </span>
 
-        <span className="user-item__email">&lt;<a href={`mailto:${email}`}>{email}</a>&gt;</span>
+        <span className="user-item__email">
+          &lt;<a href={`mailto:${email}`}>{email}</a>&gt;
+        </span>
 
         <span
           className="user-item__status"
@@ -33,21 +35,16 @@ function UserItem({ user, onEdit, onDelete }) {
           {getStatusIcon()} {toTitleCase(status)}
         </span>
 
-        <span
-          className="user-item__created"
-        >
+        <span className="user-item__created">
           Created: {new Date(user.created).toLocaleDateString()}
         </span>
 
-        <span
-          className="user-item__updated"
-        >
+        <span className="user-item__updated">
           Updated: {new Date(user.updated).toLocaleDateString()}
         </span>
       </div>
 
       <div className="user-item__actions">
-      
         <button
           className="user-item__button"
           onClick={() => onDelete(id)}

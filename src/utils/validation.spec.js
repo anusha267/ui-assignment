@@ -1,11 +1,11 @@
-import { validateUser, isValidEmail } from "./validation";
+import { validateUser, isValidEmail } from './validation';
 
-describe("validateUser", () => {
-  test("returns errors for empty fields", () => {
+describe('validateUser', () => {
+  test('returns errors for empty fields', () => {
     const result = validateUser({
-      firstName: "",
-      lastName: "",
-      email: "",
+      firstName: '',
+      lastName: '',
+      email: '',
     });
 
     expect(result.firstName).toBeDefined();
@@ -13,33 +13,33 @@ describe("validateUser", () => {
     expect(result.email).toBeDefined();
   });
 
-  test("returns error for invalid email", () => {
+  test('returns error for invalid email', () => {
     const result = validateUser({
-      firstName: "John",
-      lastName: "Doe",
-      email: "invalid-email",
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'invalid-email',
     });
 
-    expect(result.email).toBe("Invalid email format");
+    expect(result.email).toBe('Invalid email format');
   });
 
-  test("returns no errors for valid input", () => {
+  test('returns no errors for valid input', () => {
     const result = validateUser({
-      firstName: "John",
-      lastName: "Doe",
-      email: "john@test.com",
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john@test.com',
     });
 
     expect(Object.keys(result).length).toBe(0);
   });
 });
 
-describe("isValidEmail", () => {
-  test("valid email", () => {
-    expect(isValidEmail("test@example.com")).toBe(true);
+describe('isValidEmail', () => {
+  test('valid email', () => {
+    expect(isValidEmail('test@example.com')).toBe(true);
   });
 
-  test("invalid email", () => {
-    expect(isValidEmail("invalid-email")).toBe(false);
+  test('invalid email', () => {
+    expect(isValidEmail('invalid-email')).toBe(false);
   });
 });

@@ -1,8 +1,8 @@
-import { sanitizeInput } from "./sanitize";
+import { sanitizeInput } from './sanitize';
 
-test("removes script tags", () => {
+test('removes script tags', () => {
   const input = "<script>alert('xss')</script>";
   const result = sanitizeInput(input);
 
-  expect(result).not.toContain("<script>");
+  expect(result).not.toContain('<script>');
 });
